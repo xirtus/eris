@@ -42,7 +42,7 @@ The word *economy* once meant the running of a house. In Eris a body is a house,
 Money is only one of the things that go round. So are food, rooms, work, water, trust, affection, fear and gossip.
 
 ```mermaid
-flowchart LR
+flowchart TB
   subgraph Town
     N[Hunger, sleep,<br>company, love] --> D{What now?}
     D --> J[Work] --> M[Money]
@@ -56,8 +56,7 @@ flowchart LR
     A[(Waterhole)] --- P
     A --- H
   end
-  A -->|fish| F
-  P -->|hunting| F
+  F ---|fishing and hunting| A
   F -->|scraps and bins| S
   T -->|spills, crashes| S
 ```
@@ -208,12 +207,16 @@ You need [Rust](https://rustup.rs). Eris has no renderer, so it runs in a termin
 ```sh
 git clone https://github.com/xirtus/foreplay && cd foreplay
 
-cargo run --release -p foreplay-eris --bin eris -- --days 90 --seed 2          # a town and its best stories
-cargo run --release -p foreplay-eris --bin eris -- --days 60 --who "Rosa"      # one person's life
-cargo run --release -p foreplay-eris --example love                            # who found whom, and how it went
-cargo run --release -p foreplay-eris --example estate                          # owners, rents and shops
-cargo run --release -p foreplay-eris --example nature                          # animals through the years
-scripts/eris_page.sh                                                           # the live map at the top of this page
+# a town and its best stories
+cargo run --release -p foreplay-eris --bin eris -- --days 90 --seed 2
+# one person's life
+cargo run --release -p foreplay-eris --bin eris -- --days 60 --who "Rosa"
+# who found whom; owners, rents and shops; animals through the years
+cargo run --release -p foreplay-eris --example love
+cargo run --release -p foreplay-eris --example estate
+cargo run --release -p foreplay-eris --example nature
+# the live map at the top of this page, for a browser (the script says what it needs)
+scripts/eris_page.sh
 ```
 
 In your own project:
@@ -256,7 +259,8 @@ let mut cast = Cast::new();
 cast.enemies(1, 2);                          // side 1 fights side 2
 let hero = cast.add(Character::new(Role::Player, 2, start));
 let guard = cast.add(Character::new(Role::Fighter, 1, post).round(beat));
-let passer_by = cast.add(Character::new(Role::Bystander, 0, start).living(Life::new(34.0, vec![0.9])));
+let life = Life::new(34.0, vec![0.9]);       // 34 years old, and thirsty
+let passer_by = cast.add(Character::new(Role::Bystander, 0, start).living(life));
 cast.things.add(Thing::new("drinking fountain", fountain).gives(THIRST, 0.8).seconds(9.0));
 
 // every frame:
@@ -318,7 +322,7 @@ cargo run -p foreplay-kit --bin fpkit -- new "My Game"
 
 ## What was studied
 
-Ideas only. None of their code or data is here.
+Ideas only. None of their code or data is here. These are the main ones; the [crate's guide](https://github.com/xirtus/foreplay/blob/master/crates/foreplay-eris/README.md#what-was-studied) has the full list.
 
 - Psi theory (Dietrich Dörner): urges that grow with the gap between what is and what is needed.
 - Keramati and Gutkin, *Homeostatic reinforcement learning*, eLife 2014: reward is the drop in need.
