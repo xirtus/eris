@@ -18,7 +18,7 @@ There is no script, no language model and no server. It runs offline, and the sa
 
 ## One true story
 
-This is copied from a run (`--seed 2`, 90 days). Each line was caused by an earlier one.
+This is copied from a run (`--seed 2`, 90 days) of [Eris as it was on 26 December 2026](https://github.com/xirtus/eris/tree/202270dba51ebe440c473cbf5e33ebea9d332991). A newer Eris tells another story from the same seed. Each line was caused by an earlier one.
 
 ```text
 Day  3 Wed 18:46  Paolo Doyle lent Nils Locke $40.

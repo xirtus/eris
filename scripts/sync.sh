@@ -10,14 +10,27 @@
 set -euo pipefail
 cd "$(dirname "$0")/.."
 
-crates="foreplay-eris foreplay-ai foreplay-ir"
 from="${1:-}"
 if [ -z "$from" ]; then
     from="$(mktemp -d)/foreplay"
-    git clone -q --depth 1 --filter=blob:none --sparse https://github.com/xirtus/Foreplay "$from"
-    # shellcheck disable=SC2086
-    git -C "$from" sparse-checkout set scripts $(printf 'crates/%s ' $crates)
+    git clone -q --depth 1 --filter=blob:none --no-checkout https://github.com/xirtus/Foreplay "$from"
 fi
+
+# Eris and every crate of Foreplay that it needs, however far down. The shared
+# island needs Foreplay's terrain and renderer, so it stays there.
+crates=""
+next="foreplay-eris"
+while [ -n "$next" ]; do
+    crates="$crates $next"
+    needs=""
+    for crate in $next; do
+        needs="$needs $(git -C "$from" show "HEAD:crates/$crate/Cargo.toml" | sed -nE '/^foreplay-isla /d;s|.*path = "\.\./([a-z0-9-]+)".*|\1|p')"
+    done
+    next=""
+    for crate in $needs; do
+        case " $crates $next " in *" $crate "*) ;; *) next="${next:+$next }$crate" ;; esac
+    done
+done
 
 # Only what git knows there, so that nothing unfinished slips in.
 rm -rf crates
@@ -25,8 +38,7 @@ rm -rf crates
 git -C "$from" archive HEAD scripts/eris_page.sh Cargo.toml $(printf 'crates/%s ' $crates) | tar -x -f - -C . \
     --transform='s|^Cargo.toml$|.foreplay.toml|'
 
-# The shared island needs Foreplay's terrain and renderer, so the feature
-# `isla` stays there.
+# So the feature `isla` stays there too.
 eris=crates/foreplay-eris
 rm $eris/src/living/isla.rs $eris/tests/isla.rs $eris/examples/isla_life.rs
 perl -0pi -e '
@@ -54,7 +66,8 @@ find crates -name '*.md' -exec sed -i -E \
     echo
     sed -n '/^\[workspace.package\]/,/^$/p' .foreplay.toml
     echo "[workspace.dependencies]"
-    grep -E '^(bevy_ecs|bevy_math|serde|serde_json|thiserror) = ' .foreplay.toml
+    cat crates/*/Cargo.toml | sed -nE 's/^([A-Za-z0-9_-]+) *= *\{.*workspace *= *true.*/\1/p' | sort -u |
+        while read -r name; do grep -E "^$name = " .foreplay.toml; done
     echo
     sed -n '/^\[workspace.lints.rust\]/,/^$/p;/^\[workspace.lints.clippy\]/,/^$/p' .foreplay.toml
 } > Cargo.toml
