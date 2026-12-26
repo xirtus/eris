@@ -1,0 +1,22 @@
+name: ci
+on:
+  push:
+    branches: [main]
+  pull_request:
+permissions:
+  contents: read
+jobs:
+  test:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 60
+    steps:
+      - uses: actions/checkout@v4
+      - run: rustup toolchain install stable --profile minimal && rustup default stable
+      - name: The README's own commands
+        run: |
+          cargo run --release --locked -p foreplay-eris --bin eris -- --days 90 --seed 2
+          cargo run --release --locked -p foreplay-eris --bin eris -- --days 60 --who "Rosa"
+          cargo run --release --locked -p foreplay-eris --example love
+          cargo run --release --locked -p foreplay-eris --example estate
+          cargo run --release --locked -p foreplay-eris --example nature
+      - run: cargo test --release --locked -p foreplay-eris -p foreplay-ai
