@@ -317,7 +317,7 @@ cargo run -p foreplay-kit --bin fpkit -- new "My Game"
 | [**Fauna**](https://github.com/xirtus/fauna) | Animals, from bones to fur and feathers |
 | [**Flora**](https://github.com/xirtus/foreplay/tree/master/crates/foreplay-flora) | Trees, plants and forests |
 | [**Tessera**](https://github.com/xirtus/tessera) | A million small things, each as detailed as you can see |
-| [**Matsynth**](https://github.com/xirtus/matsynth) | Materials grown from math |
+| [**MapSynth**](https://github.com/xirtus/mapsynth) | Materials grown from math |
 | [**Iguazu**](https://github.com/xirtus/iguazu) | Particles that touch the world |
 
 ## What was studied
