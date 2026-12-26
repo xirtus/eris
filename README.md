@@ -121,7 +121,7 @@ Theft needs a chance and a reason. Whoever saw it may tell the police, or a frie
 
 Animals live by the same rules, with their own needs: food, water, rest and safety. These are from Rainline, a forest in Foreplay. Eris decides when each one eats, drinks, hunts or hides. [Fauna](https://github.com/xirtus/fauna) grows the bodies.
 
-- **Everybody shares the water.** Prey must drink, and hunters know it. An animal that was frightened somewhere stays away for a while.
+- **Everybody shares the water.** Prey must drink, and hunters know it. An animal that was frightened somewhere stays away for a while. It also learns the hour: in a test with hunters at the water every dusk, deer took 26% of their drinks at that hour, against 37% without the learning.
 - **The chain holds together.** Mice live on grass and owls on mice, so the owl starves where the mice are gone. Bears come for the salmon in autumn and sleep through the winter. What salmon nobody catches will spawn next year's run.
 - **Leftovers are food.** Crows and coyotes finish what the puma leaves. Raccoons know when the diner shuts.
 - **A hunt is played out.** The cat creeps while its prey looks down, waits when it looks up, then rushes or gives up.
@@ -200,12 +200,12 @@ A city of 1.2 million people was measured earlier, on 23 December 2026: about 75
 
 ## Use it
 
-Today the code lives in the Foreplay repository, in [`crates/foreplay-eris`](https://github.com/xirtus/foreplay/tree/master/crates/foreplay-eris). It will be copied here automatically, so you can use it on its own. **Please send code changes to Foreplay**, which stays the one place where it is edited.
+The code here is copied from [Foreplay](https://github.com/xirtus/foreplay/tree/master/crates/foreplay-eris) every six hours. **Please send code changes there**, because it is the one place where the code is edited.
 
 You need [Rust](https://rustup.rs). Eris has no renderer, so it runs in a terminal, on a server or in a browser.
 
 ```sh
-git clone https://github.com/xirtus/foreplay && cd foreplay
+git clone https://github.com/xirtus/eris && cd eris
 
 # a town and its best stories
 cargo run --release -p foreplay-eris --bin eris -- --days 90 --seed 2
@@ -223,7 +223,7 @@ In your own project:
 
 ```toml
 [dependencies]
-foreplay-eris = { git = "https://github.com/xirtus/foreplay" }
+foreplay-eris = { git = "https://github.com/xirtus/eris" }
 bevy_math = "0.20"
 ```
 
@@ -270,7 +270,7 @@ let order = cast.order(guard);               // where to go, what to face, what 
 let thought = cast.thought(guard);           // what they are doing, and why
 ```
 
-**On a map of your own**, list your roads, buildings and wild places in a `living::plan::Plan`, and people move in. The [crate's guide](https://github.com/xirtus/foreplay/blob/master/crates/foreplay-eris/README.md) covers every module.
+**On a map of your own**, list your roads, buildings and wild places in a `living::plan::Plan`, and people move in. The [crate's guide](crates/foreplay-eris/README.md) covers every module.
 
 ## What works today
 
@@ -287,12 +287,12 @@ Eris is young and experimental. The simulation is far ahead of what you can see 
 | Enemies, and passers-by who use the bar, the fountain and the basketball court | ✅ In Foreplay's sandbox game. The passers-by have a few needs each, not the whole economy yet |
 | Townspeople and cars out on their real errands in 3D | 🟡 In the shared island's viewer, outdoors only |
 | Hugging, kissing and other moves for two | 🟡 Eris knows who and when, and Instinct has moves for two. They are not joined up yet |
-| A whole day in 3D: home, job, meals, sleep and friends | 🔨 Being built now for Fernbank Island |
-| Fights, wounds, a hospital and healing in 3D | 🔨 Next on Fernbank Island |
+| A whole day in 3D: home, job, meals, sleep and friends | 🟡 Begun in the hill town of Fernbank Island. About 80 people live there, and eight of them have bodies: they leave by their own front door, walk to breakfast, stop to talk and go home. Nobody is drawn indoors yet |
+| Fights, wounds, a hospital and healing in 3D | 🔨 Being built for Fernbank Island, fights first |
 | Working or shopping in another neighborhood than your own | ⬜ Planned |
 | Snow, floods, storms and fires that change lives | ⬜ Planned. Seasons already change growth, prices and animals |
 | Towns that trade with each other | ⬜ Planned |
-| This repository as a crate of its own | 🔨 Being set up |
+| This repository as a crate of its own | ✅ Copied from Foreplay every six hours, after its tests pass. The shared island stays in Foreplay |
 
 Good to know:
 
@@ -308,21 +308,27 @@ Eris is the part that wants things. It gets much better with a body, a world and
 cargo run -p foreplay-kit --bin fpkit -- new "My Game"
 ```
 
-| | |
-| --- | --- |
-| [**Foreplay**](https://github.com/xirtus/foreplay) | The game engine where all of these meet |
-| **Eris** | What everybody wants and decides. You are here |
-| [**Instinct**](https://github.com/xirtus/foreplay/tree/master/crates/foreplay-motion) | How they move, made from physics and purpose |
-| [**Genny**](https://github.com/xirtus/genny) | People, from bones to skin |
-| [**Fauna**](https://github.com/xirtus/fauna) | Animals, from bones to fur and feathers |
-| [**Flora**](https://github.com/xirtus/foreplay/tree/master/crates/foreplay-flora) | Trees, plants and forests |
-| [**Tessera**](https://github.com/xirtus/tessera) | A million small things, each as detailed as you can see |
-| [**MapSynth**](https://github.com/xirtus/mapsynth) | Materials grown from math |
-| [**Iguazu**](https://github.com/xirtus/iguazu) | Particles that touch the world |
+Each of these does one thing well. They were made to work together, and they meet in Foreplay.
+
+| | What it makes | |
+| --- | --- | --- |
+| **[Foreplay](https://github.com/xirtus/Foreplay)** | The game engine where all of these meet | **Start here** for a whole game |
+| **[Genny](https://github.com/xirtus/genny)** | People, from bones to skin | The people who live here |
+| **[Fauna](https://github.com/xirtus/fauna)** | Animals, from bones to fur and feathers | The animals who live here |
+| **[Uvea](https://github.com/xirtus/uvea)** | Eyes for people and animals, grown and lit by real optics | Where fear and anger show first |
+| **[Flora](https://github.com/xirtus/flora)** | Trees, plants and forests | Where the animals live |
+| **[Instinct](https://github.com/xirtus/instinct)** | How bodies move: walking, swimming, flying, faces | Carries out what Eris decides |
+| **[Eris](https://github.com/xirtus/eris)** | What people and animals want, and what they decide to do | You are here |
+| **[MapSynth](https://github.com/xirtus/mapsynth)** | Materials grown from math, no photo textures | Bark, soil, rock |
+| **[Tessera](https://github.com/xirtus/Tessera)** | A million small things, each at the detail you can see | Moss, leaves, stones |
+| **[Iguazu](https://github.com/xirtus/iguazu)** | Particles that touch the world and stay where they land | Dust, spray, sparks |
+| **[Neptune](https://github.com/xirtus/neptune)** | Water: oceans, rivers and waterfalls | Something to swim in |
+| **[RockForge](https://github.com/xirtus/rockforge)** | Rocks that split, weather and crack | Something to stand on |
+| **[Miss Daisy](https://github.com/xirtus/missdaisy)** | Cars, suspension and driving | What they drive |
 
 ## What was studied
 
-Ideas only. None of their code or data is here. These are the main ones; the [crate's guide](https://github.com/xirtus/foreplay/blob/master/crates/foreplay-eris/README.md#what-was-studied) has the full list.
+Ideas only. None of their code or data is here. These are the main ones; the [crate's guide](crates/foreplay-eris/README.md#what-was-studied) has the full list.
 
 - Psi theory (Dietrich Dörner): urges that grow with the gap between what is and what is needed.
 - Keramati and Gutkin, *Homeostatic reinforcement learning*, eLife 2014: reward is the drop in need.
