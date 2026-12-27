@@ -117,6 +117,9 @@ Theft needs a chance and a reason. Whoever saw it may tell the police, or a frie
 
 ### Getting hurt
 
+<p align="center"><img src="docs/media/fight-on-the-plaza.jpg" alt="On a sunny plaza with a fountain and café tables, one man kicks at the chin of another, who holds up his fists. A guitarist and people at the bar are behind them" width="100%"></p>
+<p align="center"><i>Two people of Fernbank Island who came to blows. Whatever lands here, they carry for days.</i></p>
+
 A blow is not a number taken off a health bar. How it came, where it landed and how hard decide between 47 injuries, from a black eye to a broken thigh. Each has a healing time of its own. Bare fists mostly bruise. How badly a car hurts somebody follows its speed, as counted in real crashes.
 
 Then it is up to the person. Pain and a friend speak for the clinic. Pride, money, a shift that starts and trouble with the police speak against it. What nobody looks after heals badly.
