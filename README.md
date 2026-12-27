@@ -115,6 +115,12 @@ Children live at home and cost money, and nothing in the simulation can happen t
 
 Theft needs a chance and a reason. Whoever saw it may tell the police, or a friend, or sell what they know. Officers search, find or give up, and some take bribes. The police walk where the most has happened, and people learn which corners to avoid.
 
+### Getting hurt
+
+A blow is not a number taken off a health bar. How it came, where it landed and how hard decide between 47 injuries, from a black eye to a broken thigh. Each has a healing time of its own. Bare fists mostly bruise. How badly a car hurts somebody follows its speed, as counted in real crashes.
+
+Then it is up to the person. Pain and a friend speak for the clinic. Pride, money, a shift that starts and trouble with the police speak against it. What nobody looks after heals badly.
+
 ## Animals
 
 <p align="center"><img src="docs/media/animals-in-the-ravine.jpg" alt="Nine pictures from a forest ravine: a puma walking, a puma going for a deer beside an elk, an elk grazing, a fox by a waterfall, a coyote, a bobcat, a hare, a squirrel, and a vulture at a dead deer" width="100%"></p>
@@ -124,12 +130,13 @@ Animals live by the same rules, with their own needs: food, water, rest and safe
 - **Everybody shares the water.** Prey must drink, and hunters know it. An animal that was frightened somewhere stays away for a while. It also learns the hour: in a test with hunters at the water every dusk, deer took 26% of their drinks at that hour, against 37% without the learning.
 - **The chain holds together.** Mice live on grass and owls on mice, so the owl starves where the mice are gone. Bears come for the salmon in autumn and sleep through the winter. What salmon nobody catches will spawn next year's run.
 - **Leftovers are food.** Crows and coyotes finish what the puma leaves. Raccoons know when the diner shuts.
-- **A hunt is played out.** The cat creeps while its prey looks down, waits when it looks up, then rushes or gives up.
+- **A hunt is played out.** No dice decide a kill. The hunter creeps up on the slowest of the herd: the old, the young or the hurt. Then both run, and speed, breath and distance settle it.
+- **Water has its own dangers.** A hippo attacks who comes too near, and sooner with a calf beside it. A hungry crocodile waits at the edge.
 - **Some play.** Curious animals come to look at you, go round you, push toys about and get bored. The dolphins of Foreplay's reef do.
 
 <p align="center"><img src="docs/media/watering-holes.svg" alt="When each kind of animal is at the waterhole by hour, and when people are at the bar. Deer drink at dawn, hawks by day, raccoons, coyotes and the puma in the evening and at night. The bar fills from six in the evening to two at night." width="100%"></p>
 
-There are 35 kinds of animal, and three ready food webs: a North American **forest**, a southern **swamp** and an African **savanna**. They say how many of each kind live on 100 square kilometres, what each eats in a day, and how fast it grows back. Each number has its source in the code, or the word "guess".
+There are 44 kinds of animal, and four ready food webs: a North American **forest**, a southern **swamp**, an African **savanna**, and **Monterey Bay** with its whales, seals, sharks and orcas through the year. They say how many of each kind live there, what each eats in a day, and how fast it grows back. Each number has its source in the code, or the word "guess".
 
 ## From a wish to a movement
 
@@ -288,7 +295,7 @@ Eris is young and experimental. The simulation is far ahead of what you can see 
 | Townspeople and cars out on their real errands in 3D | 🟡 In the shared island's viewer, outdoors only |
 | Hugging, kissing and other moves for two | 🟡 Eris knows who and when, and Instinct has moves for two. They are not joined up yet |
 | A whole day in 3D: home, job, meals, sleep and friends | 🟡 Begun in the hill town of Fernbank Island. About 80 people live there, and eight of them have bodies: they leave by their own front door, walk to breakfast, stop to talk and go home. Nobody is drawn indoors yet |
-| Fights, wounds, a hospital and healing in 3D | 🔨 Being built for Fernbank Island, fights first |
+| Fights, wounds, a hospital and healing in 3D | 🟡 In Fernbank Island's hill town. Two who come to blows fight on the plaza, then carry bruises, a limp or bandages, and the badly hurt lie in the hospital until they are well. Open wounds, crutches and an ambulance are still missing |
 | Working or shopping in another neighborhood than your own | ⬜ Planned |
 | Snow, floods, storms and fires that change lives | ⬜ Planned. Seasons already change growth, prices and animals |
 | Towns that trade with each other | ⬜ Planned |
@@ -297,6 +304,7 @@ Eris is young and experimental. The simulation is far ahead of what you can see 
 Good to know:
 
 - Only food has a store that fills and empties. Rents and wages move, but cars and drinks have fixed prices.
+- Hunters keep the wrong hours at times: lions make 3 of 100 kills by day here, and 15 in the wild.
 - Towns are tuned by hand. Some seeds do well and some have a hard year.
 - Speed was measured without a graphics card. Showing a crowd costs far more than simulating one.
 
