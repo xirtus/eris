@@ -19,4 +19,4 @@ jobs:
           cargo run --release --locked -p foreplay-eris --example love
           cargo run --release --locked -p foreplay-eris --example estate
           cargo run --release --locked -p foreplay-eris --example nature
-      - run: cargo test --release --locked -p foreplay-eris -p foreplay-ai
+      - run: scripts/test.sh
