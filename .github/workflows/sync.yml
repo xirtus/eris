@@ -23,7 +23,7 @@ jobs:
           git add -A crates scripts Cargo.toml Cargo.lock
           git diff --cached --quiet || echo "yes=1" >> "$GITHUB_OUTPUT"
       - if: steps.changed.outputs.yes
-        run: cargo test --release --locked -p foreplay-eris -p foreplay-ai
+        run: scripts/test.sh
       - if: steps.changed.outputs.yes
         run: |
           git config user.name "xirtus"
