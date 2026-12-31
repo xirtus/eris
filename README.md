@@ -124,6 +124,9 @@ A blow is not a number taken off a health bar. How it came, where it landed and 
 
 Then it is up to the person. Pain and a friend speak for the clinic. Pride, money, a shift that starts and trouble with the police speak against it. What nobody looks after heals badly.
 
+<p align="center"><img src="docs/media/on-crutches.jpg" alt="Two moments of a man crossing a plaza on two forearm crutches, his left foot in plaster and held off the ground" width="100%"></p>
+<p align="center"><i>A broken foot goes into plaster and its owner onto crutches. An arm goes into a sling.</i></p>
+
 ## Animals
 
 <p align="center"><img src="docs/media/animals-in-the-ravine.jpg" alt="Nine pictures from a forest ravine: a puma walking, a puma going for a deer beside an elk, an elk grazing, a fox by a waterfall, a coyote, a bobcat, a hare, a squirrel, and a vulture at a dead deer" width="100%"></p>
@@ -179,6 +182,11 @@ Feelings show too. Eris tells a face what its owner feels, and tells the game wh
 <p align="center"><i>A driver on the shared island, on an errand of their own. The street is quiet, but the trip is real.</i></p>
 
 **Enemies** notice only what they see or hear. They take turns, search, hide, flee and call for help. In Foreplay's sandbox game, press **T** to read their minds.
+
+### One day in town
+
+<p align="center"><img src="docs/media/a-day-in-town.webp" alt="Three short scenes from a hill town. Thalia has breakfast at a café at seven. Selene, one arm in a sling, crosses the plaza at half past ten to buy food. Vesna, her broken arm in a sling, eats out in the evening" width="100%"></p>
+<p align="center"><i>Three moments of one day in Fernbank Island's hill town. Eris decided who goes where, and the captions are its own reasons. Only the two hurt arms were chosen for the film.</i></p>
 
 ## The player is one more person
 
@@ -293,12 +301,13 @@ Eris is young and experimental. The simulation is far ahead of what you can see 
 | Crime, police, gangs, rumors, fear of streets | ✅ Works in the simulation |
 | Animals, food webs, seasons, fishing, hunting | ✅ Works in the simulation |
 | The player as one more person | ✅ Works in the simulation, and on the live map |
+| People who answer the player: say hello, get scared, hit back, or fetch the police | 🟡 In the same hill town |
 | Forest animals with real bodies | ✅ In Rainline |
 | Enemies, and passers-by who use the bar, the fountain and the basketball court | ✅ In Foreplay's sandbox game. The passers-by have a few needs each, not the whole economy yet |
 | Townspeople and cars out on their real errands in 3D | 🟡 In the shared island's viewer, outdoors only |
 | Hugging, kissing and other moves for two | 🟡 Eris knows who and when, and Instinct has moves for two. They are not joined up yet |
 | A whole day in 3D: home, job, meals, sleep and friends | 🟡 Begun in the hill town of Fernbank Island. About 80 people live there, and eight of them have bodies: they leave by their own front door, walk to breakfast, stop to talk and go home. Nobody is drawn indoors yet |
-| Fights, wounds, a hospital and healing in 3D | 🟡 In Fernbank Island's hill town. Two who come to blows fight on the plaza, then carry bruises, a limp or bandages, and the badly hurt lie in the hospital until they are well. Open wounds, crutches and an ambulance are still missing |
+| Fights, wounds, a hospital and healing in 3D | 🟡 In Fernbank Island's hill town. Two who come to blows fight on the plaza, then carry bruises, a limp or bandages, and the badly hurt lie in the hospital until they are well. Broken feet go on crutches and broken arms in slings. Open wounds show on hands and arms only, and no ambulance comes yet |
 | Working or shopping in another neighborhood than your own | ⬜ Planned |
 | Snow, floods, storms and fires that change lives | ⬜ Planned. Seasons already change growth, prices and animals |
 | Towns that trade with each other | ⬜ Planned |
